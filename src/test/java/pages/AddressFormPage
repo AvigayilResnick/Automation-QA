@@ -1,0 +1,87 @@
+public class AddressFormPage {
+
+    private WebDriver driver;
+    private WebDriverWait wait;
+
+    // ********* Locators *********
+    private By firstNameInput  = By.cssSelector("input[name='first_name']");
+    private By lastNameInput   = By.cssSelector("input[name='last_name']");
+    private By companyInput    = By.cssSelector("input[name='company']");
+    private By address1Input   = By.cssSelector("input[name='address1']");
+    private By address2Input   = By.cssSelector("input[name='address2']");
+    private By cityInput       = By.cssSelector("input[name='city']");
+    private By countrySelect   = By.cssSelector("select[name='country']");
+    private By zipInput        = By.cssSelector("input[name='zip']");
+    private By phoneInput      = By.cssSelector("input[placeholder='Phone']");
+    private By defaultCheckbox = By.cssSelector("div.checkbox-group input[type='checkbox']");
+    private By addAddressBtn   = By.cssSelector("button[type='submit']");
+
+    // למשל: הודעות שגיאה כלליות
+    private By errorMessages   = By.cssSelector(".error, .c-error, .field-error");
+
+    public AddressFormPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    // ********* Actions *********
+    public void fillFirstName(String firstName) {
+        driver.findElement(firstNameInput).clear();
+        driver.findElement(firstNameInput).sendKeys(firstName);
+    }
+
+    public void fillLastName(String lastName) {
+        driver.findElement(lastNameInput).clear();
+        driver.findElement(lastNameInput).sendKeys(lastName);
+    }
+
+    public void fillCompany(String company) {
+        driver.findElement(companyInput).clear();
+        driver.findElement(companyInput).sendKeys(company);
+    }
+
+    public void fillAddress1(String address1) {
+        driver.findElement(address1Input).clear();
+        driver.findElement(address1Input).sendKeys(address1);
+    }
+
+    public void fillAddress2(String address2) {
+        driver.findElement(address2Input).clear();
+        driver.findElement(address2Input).sendKeys(address2);
+    }
+
+    public void fillCity(String city) {
+        driver.findElement(cityInput).clear();
+        driver.findElement(cityInput).sendKeys(city);
+    }
+
+    public void selectCountry(String countryVisibleText) {
+        Select country = new Select(driver.findElement(countrySelect));
+        country.selectByVisibleText(countryVisibleText);
+    }
+
+    public void fillZip(String zip) {
+        driver.findElement(zipInput).clear();
+        driver.findElement(zipInput).sendKeys(zip);
+    }
+
+    public void fillPhone(String phone) {
+        driver.findElement(phoneInput).clear();
+        driver.findElement(phoneInput).sendKeys(phone);
+    }
+
+    public void setAsDefault(boolean value) {
+        WebElement checkbox = driver.findElement(defaultCheckbox);
+        if (checkbox.isSelected() != value) {
+            checkbox.click();
+        }
+    }
+
+    public void submit() {
+        driver.findElement(addAddressBtn).click();
+    }
+
+    public boolean hasErrorMessages() {
+        return !driver.findElements(errorMessages).isEmpty();
+    }
+}
